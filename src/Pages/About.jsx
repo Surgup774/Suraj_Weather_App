@@ -1,204 +1,128 @@
 import "./About.css";
 
 function About({ theme }) {
-  const weatherFeatures = [
-    {
-      icon: "🌡️",
-      title: "Temperature",
-      text: "Check the current temperature, feels-like temperature, minimum and maximum values.",
-    },
-    {
-      icon: "💧",
-      title: "Humidity",
-      text: "See the current humidity level and understand how moist the atmosphere is.",
-    },
-    {
-      icon: "💨",
-      title: "Wind",
-      text: "View wind speed and understand the current outdoor conditions.",
-    },
-    {
-      icon: "☁️",
-      title: "Cloudiness",
-      text: "Check how much of the sky is covered by clouds in your selected location.",
-    },
-    {
-      icon: "🌧️",
-      title: "Weather Condition",
-      text: "Get clear information about rain, clouds, snow, mist, storms and clear skies.",
-    },
-    {
-      icon: "🌍",
-      title: "Multiple Locations",
-      text: "Select different cities and quickly compare their current weather conditions.",
-    },
+  const technologies = [
+    ["⚛️", "React", "Builds the interface with reusable components and state."],
+    ["🟨", "JavaScript", "Handles user interactions, data formatting, and application logic."],
+    ["🎨", "CSS3", "Creates responsive layouts, themes, cards, and weather animations."],
+    ["🌐", "OpenWeatherMap API", "Supplies live current-weather information."],
+    ["📦", "Axios", "Sends asynchronous requests to the weather API."],
+    ["⚡", "Vite", "Provides a fast development server and production build."],
+    ["🧭", "React Router", "Connects the Home, About, and Contact pages."],
+    ["💾", "Local Storage", "Remembers temperature-unit and theme preferences."],
+  ];
+
+  const concepts = [
+    ["useState()", "Stores the selected city, weather data, unit, errors, and theme state."],
+    ["useEffect()", "Fetches current weather automatically when the selected city changes."],
+    ["Components", "Separates the Navbar, Home, About, and Contact views into reusable files."],
+    ["Conditional rendering", "Shows weather data, loading feedback, and error messages when needed."],
+  ];
+
+  const steps = [
+    ["1", "Choose a city", "The user selects a location from the dropdown."],
+    ["2", "Request data", "Axios sends a request to OpenWeatherMap."],
+    ["3", "Receive results", "The API returns live weather information."],
+    ["4", "Update state", "React stores the result and refreshes the interface."],
+    ["5", "Show conditions", "The dashboard displays data and a matching weather design."],
   ];
 
   return (
     <main className={`about-page ${theme === "light" ? "light-mode" : ""}`}>
-      {/* Hero */}
       <section className="about-hero">
-        <div className="hero-content">
-          <span className="about-badge">🌤 THE DAILY SKY</span>
-
-          <h1>
-            Weather information,
-            <span> made simple.</span>
-          </h1>
-
-          <p>
-            The Daily Sky is a modern weather dashboard designed to give you
-            the important weather information you need at a glance.
-          </p>
-
-          <div className="hero-stats">
-            <div className="hero-stat">
-              <strong>🌍</strong>
-              <span>Multiple Cities</span>
-            </div>
-
-            <div className="hero-stat">
-              <strong>🌡️</strong>
-              <span>Live Weather</span>
-            </div>
-
-            <div className="hero-stat">
-              <strong>☀️</strong>
-              <span>Day & Night</span>
-            </div>
-          </div>
-        </div>
-
-        <div className="weather-visual">
-          <div className="sun"></div>
-
-          <div className="cloud cloud-one"></div>
-          <div className="cloud cloud-two"></div>
-
-          <div className="weather-circle">
-            <span>☀️</span>
-            <strong>24°</strong>
-            <small>Clear Sky</small>
-          </div>
-        </div>
-      </section>
-
-      {/* About */}
-      <section className="about-intro">
-        <div>
-          <span className="section-label">ABOUT THE PROJECT</span>
-
-          <h2>
-            Everything you need to understand
-            <span> today's weather.</span>
-          </h2>
-        </div>
-
+        <p className="about-kicker">ABOUT THE PROJECT</p>
+        <h1>
+          A clearer view of
+          <span> today’s weather.</span>
+        </h1>
         <p>
-          The Daily Sky connects to real-time weather data and presents it in
-          a clean and easy-to-understand dashboard. Select a city, view its
-          current conditions, switch between Celsius and Fahrenheit, and
-          explore detailed atmospheric information.
+          The Daily Sky is a responsive React weather application that makes
+          live weather information simple to understand and pleasant to use.
         </p>
       </section>
 
-      {/* Features */}
-      <section className="weather-features">
-        <div className="section-heading">
-          <span className="section-label">WEATHER INFORMATION</span>
-
-          <h2>What can you check?</h2>
-
-          <p>
-            The dashboard provides several important weather measurements in
-            one place.
-          </p>
+      <section className="about-section about-overview">
+        <div>
+          <p className="section-label">PROJECT OVERVIEW</p>
+          <h2>Designed for quick, useful weather updates.</h2>
         </div>
+        <p>
+          Users can select a city and view current temperature, feels-like
+          temperature, humidity, wind speed, pressure, cloudiness, visibility,
+          and weather conditions. The page also adapts its colors and subtle
+          animation to match the condition returned by the API.
+        </p>
+      </section>
 
-        <div className="feature-grid">
-          {weatherFeatures.map((feature) => (
-            <article className="weather-feature" key={feature.title}>
-              <div className="feature-icon">{feature.icon}</div>
+      <section className="about-section">
+        <p className="section-label">BUILD STACK</p>
+        <h2>Technologies used</h2>
 
-              <div>
-                <h3>{feature.title}</h3>
-                <p>{feature.text}</p>
-              </div>
+        <div className="technology-grid">
+          {technologies.map(([icon, title, text]) => (
+            <article className="technology-card" key={title}>
+              <span>{icon}</span>
+              <h3>{title}</h3>
+              <p>{text}</p>
             </article>
           ))}
         </div>
       </section>
 
-      {/* Dashboard information */}
-      <section className="about-dashboard">
-        <div className="dashboard-content">
-          <span className="section-label">YOUR WEATHER DASHBOARD</span>
+      <section className="about-section">
+        <p className="section-label">REACT FUNDAMENTALS</p>
+        <h2>How React is used</h2>
 
-          <h2>
-            One screen.
-            <span> All the important details.</span>
-          </h2>
-
-          <p>
-            From temperature and humidity to pressure, visibility and
-            cloudiness, The Daily Sky keeps your weather information organized
-            and easy to read.
-          </p>
-
-          <div className="dashboard-points">
-            <div>
-              <span>✓</span>
-              <p>Current temperature and feels-like temperature</p>
-            </div>
-
-            <div>
-              <span>✓</span>
-              <p>Minimum and maximum temperature</p>
-            </div>
-
-            <div>
-              <span>✓</span>
-              <p>Wind speed, humidity and atmospheric pressure</p>
-            </div>
-
-            <div>
-              <span>✓</span>
-              <p>Visibility and cloudiness information</p>
-            </div>
-          </div>
+        <div className="concept-grid">
+          {concepts.map(([title, text]) => (
+            <article className="concept-card" key={title}>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </article>
+          ))}
         </div>
+      </section>
 
-        <div className="mini-weather-card">
-          <div className="mini-top">
-            <span>Kathmandu</span>
-            <span>🌤️</span>
-          </div>
+      <section className="about-section">
+        <p className="section-label">APPLICATION FLOW</p>
+        <h2>From a city choice to live weather</h2>
 
-          <p className="mini-temp">24°</p>
-          <p className="mini-condition">Partly Cloudy</p>
-
-          <div className="mini-details">
-            <div>
-              <span>Humidity</span>
-              <strong>68%</strong>
-            </div>
-
-            <div>
-              <span>Wind</span>
-              <strong>3.2 m/s</strong>
-            </div>
-
-            <div>
-              <span>Pressure</span>
-              <strong>1012 hPa</strong>
-            </div>
-
-            <div>
-              <span>Visibility</span>
-              <strong>10 km</strong>
-            </div>
-          </div>
+        <div className="steps">
+          {steps.map(([number, title, text]) => (
+            <article className="step" key={number}>
+              <span>{number}</span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </article>
+          ))}
         </div>
+      </section>
+
+      <section className="about-section">
+        <p className="section-label">KEY FEATURES</p>
+        <h2>What The Daily Sky provides</h2>
+
+        <div className="feature-grid">
+          <span>Live temperature</span>
+          <span>Humidity and wind</span>
+          <span>Pressure and visibility</span>
+          <span>Multiple cities</span>
+          <span>Weather-specific design</span>
+          <span>Dark and light themes</span>
+          <span>Celsius and Fahrenheit</span>
+          <span>Local Storage preferences</span>
+          <span>Responsive layout</span>
+        </div>
+      </section>
+
+      <section className="about-final">
+        <p className="section-label">THE DAILY SKY</p>
+        <h2>Built with React, APIs, and thoughtful design.</h2>
+        <p>
+          This project demonstrates client-side routing, asynchronous REST API
+          requests, state management, persistent browser settings, responsive
+          CSS, and reusable React components in one complete application.
+        </p>
       </section>
     </main>
   );
