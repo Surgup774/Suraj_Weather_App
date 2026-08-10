@@ -1,0 +1,201 @@
+/* Navbar */
+.navbar {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: #2563eb;
+  padding: 15px 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  box-sizing: border-box;
+  z-index: 999;
+}
+
+/* Navigation List */
+.navbar-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar-links li {
+  display: inline;
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  color: white;
+  font-size: 1.1rem;
+}
+
+.brand-name {
+  color: white;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 999px;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Hover Effect */
+.navbar a:hover {
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+.navbar a.active {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+.theme-switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.theme-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.72);
+  transition: color 0.25s ease;
+}
+
+.theme-label.active {
+  color: #ffffff;
+}
+
+.theme-toggle {
+  position: relative;
+  width: 80px;
+  height: 34px;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: linear-gradient(90deg, #0c1c3d 50%, #ffffff 50%);
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.theme-toggle.dark {
+  border-color: #0c1c3d;
+}
+
+.theme-toggle.light {
+  border-color: #162238;
+}
+
+.toggle-thumb {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.18);
+  transition: left 0.25s ease, background 0.25s ease;
+}
+
+.theme-toggle.light .toggle-thumb {
+  left: calc(100% - 30px);
+  background: #08121f;
+}
+
+.theme-toggle:hover {
+  transform: translateY(-1px);
+}
+
+body.dark .navbar {
+  background-color: #0c1c3d;
+}
+
+body.dark .navbar a,
+body.dark .brand-name,
+body.dark .theme-label {
+  color: #ffffff;
+}
+
+body.dark .navbar a:hover,
+body.dark .navbar a.active {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+body.light .navbar {
+  background-color: #ffffff;
+}
+
+body.light .navbar a,
+body.light .brand-name,
+body.light .theme-label {
+  color: #162238;
+}
+
+body.light .navbar a:hover,
+body.light .navbar a.active {
+  background-color: rgba(22, 34, 56, 0.08);
+}
+
+body.light .navbar a,
+body.light .brand-name,
+body.light .theme-toggle {
+  color: #162238;
+}
+
+body.light .navbar a:hover {
+  background-color: rgba(22, 34, 56, 0.08);
+}
+
+body.light .navbar a.active {
+  background-color: rgba(22, 34, 56, 0.08);
+}
+
+body.light .brand-icon {
+  background: rgba(22, 34, 56, 0.08);
+  color: #162238;
+}
+
+body.light .theme-toggle {
+  background: rgba(22, 34, 56, 0.08);
+}
+
+body.light .theme-toggle:hover {
+  background: rgba(22, 34, 56, 0.12);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .navbar ul {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .navbar {
+    padding: 20px;
+  }
+}
